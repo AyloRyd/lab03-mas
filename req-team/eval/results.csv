@@ -1,0 +1,11 @@
+id,system,criteria,format_issues,related_rules,consistency,conflicts,testability,test_cases,drafts,stop_reason,llm_calls,tokens,seconds
+R1,team,4,0,2,5,0,4,4,1,approved,4,3965,17.82
+R1,solo,4,0,2,4,1,5,3,1,single call,1,1454,8.02
+R2,team,3,0,1,5,0,5,3,1,approved,4,3405,113.48
+R2,solo,3,0,1,5,0,5,3,1,single call,1,1352,8.17
+R3,team,4,0,3,5,0,4,4,1,approved,4,3738,48.27
+R3,solo,4,0,3,5,0,5,3,1,single call,1,1386,2.29
+R4,team,4,0,2,5,0,4,5,1,approved,4,4322,17.86
+R4,solo,4,0,3,4,1,5,3,1,single call,1,1479,46.42
+R5,team,5,0,2,5,0,4,5,1,approved,4,3457,24.5
+R5,solo,4,0,2,5,0,5,3,1,single call,1,1335,9.29

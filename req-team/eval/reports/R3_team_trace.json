@@ -1,0 +1,139 @@
+{
+  "state": {
+    "drafts": 1,
+    "feedback": "",
+    "format_issues": [],
+    "request": "Користувач може додати візит у минулому без точної дати, вказавши лише рік.",
+    "requirement": {
+      "id": "FR-VIS-900",
+      "title": "Додавання візиту з точністю до року",
+      "statement": "The system MAY allow a user to add a past visit specifying only the year without an exact date.",
+      "priority": "Should",
+      "release": "R2",
+      "rationale": "Users often remember only the year of an old visit, so allowing year-only precision improves UX and encourages logging past travels.",
+      "acceptance_criteria": [
+        "Given the user is on the add visit form, When the user selects only the year for a past visit and submits, Then the visit is saved successfully with year-only precision.",
+        "Given a visit with year-only precision, When the user views the visit details, Then only the year is displayed as the visit date.",
+        "Given the user attempts to add a visit with a future year only, When the user submits the form, Then the system rejects the entry with a validation error.",
+        "Given the user views time-based statistics, When calculated, Then the visits with year-only precision are excluded according to business rules."
+      ],
+      "related_rules": [
+        "BR-002",
+        "BR-003",
+        "BR-012"
+      ],
+      "assumptions": [
+        "Year-only precision is allowed only for visits before the current date and prior to registration when applicable.",
+        "Time-based statistics engine explicitly ignores visits lacking month and day components."
+      ]
+    },
+    "consistency_review": {
+      "consistency": 5,
+      "conflicts": []
+    },
+    "test_review": {
+      "testability": 4,
+      "missing_cases": [
+        "Введення граничного значення поточного року для візиту лише з точністю до року",
+        "Спроба введення порожнього значення замість року",
+        "Перевірка прав доступу користувача до створення минулих візитів",
+        "Відображення візитів з точністю до року у списках та на мапі"
+      ],
+      "test_cases": [
+        "Given the user is on the add visit form, When the user selects only a past year like 2015 and submits, Then the visit is saved successfully with year-only precision.",
+        "Given a visit with year-only precision set to 2015, When the user views the visit details, Then only the year 2015 is displayed as the visit date.",
+        "Given the user attempts to add a visit with a future year like 2030 only, When the user submits the form, Then the system rejects the entry with a validation error.",
+        "Given the user views time-based statistics containing visits with year-only precision, When calculated, Then these visits are excluded from the statistics according to business rules."
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": [
+        "Рекомендується додати тест-кейс для перевірки введення поточного року як граничного значення.",
+        "Рекомендується додати тест-кейс на спробу введення порожнього значення замість року.",
+        "Рекомендується додати тест-кейс для перевірки відображення візитів з точністю до року у списках та на мапі."
+      ]
+    },
+    "real_conflicts": 0,
+    "stop_reason": "approved",
+    "report": "#### FR-VIS-900 — Додавання візиту з точністю до року\n\nThe system MAY allow a user to add a past visit specifying only the year without an exact date.\n\n- Пріоритет: Should; реліз: R2\n- Пов'язані правила: BR-002, BR-003, BR-012\n- Обґрунтування: Users often remember only the year of an old visit, so allowing year-only precision improves UX and encourages logging past travels.\n\n**Критерії приймання**\n- Given the user is on the add visit form, When the user selects only the year for a past visit and submits, Then the visit is saved successfully with year-only precision.\n- Given a visit with year-only precision, When the user views the visit details, Then only the year is displayed as the visit date.\n- Given the user attempts to add a visit with a future year only, When the user submits the form, Then the system rejects the entry with a validation error.\n- Given the user views time-based statistics, When calculated, Then the visits with year-only precision are excluded according to business rules.\n\n**Припущення**\n- Year-only precision is allowed only for visits before the current date and prior to registration when applicable.\n- Time-based statistics engine explicitly ignores visits lacking month and day components.\n\n**Узгодженість з бізнес-правилами: 5/5**\n\n**Тестування (тестованість 4/5)**\n- Given the user is on the add visit form, When the user selects only a past year like 2015 and submits, Then the visit is saved successfully with year-only precision.\n- Given a visit with year-only precision set to 2015, When the user views the visit details, Then only the year 2015 is displayed as the visit date.\n- Given the user attempts to add a visit with a future year like 2030 only, When the user submits the form, Then the system rejects the entry with a validation error.\n- Given the user views time-based statistics containing visits with year-only precision, When calculated, Then these visits are excluded from the statistics according to business rules.\n\n**Рішення**\nAPPROVE після 1 чернеток (причина зупинки: approved).\n\nПодальші випадки для беклогу:\n- Рекомендується додати тест-кейс для перевірки введення поточного року як граничного значення.\n- Рекомендується додати тест-кейс на спробу введення порожнього значення замість року.\n- Рекомендується додати тест-кейс для перевірки відображення візитів з точністю до року у списках та на мапі."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "req_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 14.74,
+      "author": "requirements_analyst",
+      "node": "requirements_analyst@1",
+      "route": null,
+      "text": "{\n  \"id\": \"FR-VIS-900\",\n  \"title\": \"Додавання візиту з точністю до року\",\n  \"statement\": \"The system MAY allow a user to add a past visit specifying only the year without an exact date.\",\n  \"priority\": \"Should\",\n  \"release\": \"R2\",\n  \"rationale\": \"Users often remember only the year of an old visit, s"
+    },
+    {
+      "t": 14.74,
+      "author": "req_team",
+      "node": "format_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 15.46,
+      "author": "consistency_checker",
+      "node": "consistency_checker@1",
+      "route": null,
+      "text": "{\"consistency\": 5, \"conflicts\": []}"
+    },
+    {
+      "t": 46.84,
+      "author": "test_designer",
+      "node": "test_designer@1",
+      "route": null,
+      "text": "{\n  \"testability\": 4,\n  \"missing_cases\": [\n    \"Введення граничного значення поточного року для візиту лише з точністю до року\",\n    \"Спроба введення порожнього значення замість року\",\n    \"Перевірка прав доступу користувача до створення минулих візитів\",\n    \"Відображення візитів з точністю до року"
+    },
+    {
+      "t": 46.84,
+      "author": "req_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 48.27,
+      "author": "requirements_lead",
+      "node": "requirements_lead@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"comments\": [\n    \"Рекомендується додати тест-кейс для перевірки введення поточного року як граничного значення.\",\n    \"Рекомендується додати тест-кейс на спробу введення порожнього значення замість року.\",\n    \"Рекомендується додати тест-кейс для перевірки відображення "
+    },
+    {
+      "t": 48.27,
+      "author": "req_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 48.27,
+      "author": "req_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "#### FR-VIS-900 — Додавання візиту з точністю до року\n\nThe system MAY allow a user to add a past visit specifying only the year without an exact date.\n\n- Пріоритет: Should; реліз: R2\n- Пов'язані правила: BR-002, BR-003, BR-012\n- Обґрунтування: Users often remember only the year of an old visit, so a"
+    }
+  ],
+  "llm_calls": {
+    "requirements_analyst": 1,
+    "consistency_checker": 1,
+    "test_designer": 1,
+    "requirements_lead": 1
+  },
+  "tokens": {
+    "requirements_analyst": 1096,
+    "consistency_checker": 871,
+    "test_designer": 673,
+    "requirements_lead": 1098
+  },
+  "seconds": 48.27
+}

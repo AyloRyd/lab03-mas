@@ -1,0 +1,27 @@
+# Запуск до виправлення правила керівника: цикл рецензії до MAX_DRAFTS
+   t, с  author                 node                       route
+    0.0  req_team               intake@1                   ok
+   7.09  requirements_analyst   requirements_analyst@1     -
+    7.1  req_team               format_check@1             ok
+  10.06  consistency_checker    consistency_checker@1      -
+  20.55  test_designer          test_designer@1            -
+  20.55  req_team               reviews@1                  -
+  51.66  requirements_lead      requirements_lead@1        -
+  51.66  req_team               gate@1                     revise
+  84.54  requirements_analyst   requirements_analyst@2     -
+  84.54  req_team               format_check@2             ok
+   85.4  consistency_checker    consistency_checker@2      -
+  93.23  test_designer          test_designer@2            -
+  93.24  req_team               reviews@2                  -
+  98.99  requirements_lead      requirements_lead@2        -
+  98.99  req_team               gate@2                     revise
+ 102.12  requirements_analyst   requirements_analyst@3     -
+ 102.12  req_team               format_check@3             ok
+ 103.87  consistency_checker    consistency_checker@3      -
+  109.3  test_designer          test_designer@3            -
+  109.3  req_team               reviews@3                  -
+ 112.61  requirements_lead      requirements_lead@3        -
+ 112.61  req_team               gate@3                     publish
+ 112.62  req_team               publish@1                  -
+llm_calls: {'requirements_analyst': 3, 'consistency_checker': 3, 'test_designer': 3, 'requirements_lead': 3}
+tokens: 12444, seconds: 112.63, stop_reason: max_drafts, drafts: 3

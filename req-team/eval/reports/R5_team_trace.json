@@ -1,0 +1,137 @@
+{
+  "state": {
+    "drafts": 1,
+    "feedback": "",
+    "format_issues": [],
+    "request": "Користувач може зробити свій профіль приватним, щоб інші не бачили його візитів і оцінок.",
+    "requirement": {
+      "id": "FR-PRIV-900",
+      "title": "Приватність профілю",
+      "statement": "The system MUST allow users to make their profile private so that other users cannot see their visits and ratings.",
+      "priority": "Should",
+      "release": "R2",
+      "rationale": "To ensure user privacy and control over personal travel data and ratings visibility.",
+      "acceptance_criteria": [
+        "Given a user is on their profile settings page, When they toggle the private profile option on, Then their profile status becomes private.",
+        "Given a user profile is private, When another user tries to view their visits, Then the visits are not displayed.",
+        "Given a user profile is private, When another user tries to view their ratings, Then the ratings are not displayed.",
+        "Given a user profile is private, When community ratings are calculated, Then the private user subjective ratings are still included in the mean.",
+        "Given a user profile is private, When the owner views their own profile, Then all their visits and ratings are visible."
+      ],
+      "related_rules": [
+        "BR-009",
+        "BR-013"
+      ],
+      "assumptions": [
+        "Community ratings calculation includes private profiles according to BR-009."
+      ]
+    },
+    "consistency_review": {
+      "consistency": 5,
+      "conflicts": []
+    },
+    "test_review": {
+      "testability": 4,
+      "missing_cases": [
+        "Перевірка поведінки системи при введенні порожніх або невалідних даних на сторінці налаштувань",
+        "Перевірка доступу до приватного профілю через прямий API запит без авторизації",
+        "Перевірка впливу приватного профілю на публічні списки лідерів або рейтинги користувачів"
+      ],
+      "test_cases": [
+        "Given a user is on their profile settings page, When they toggle the private profile option on, Then their profile status becomes private.",
+        "Given a user profile is private, When another user tries to view their visits, Then the visits are not displayed.",
+        "Given a user profile is private, When another user tries to view their ratings, Then the ratings are not displayed.",
+        "Given a user profile is private, When community ratings are calculated, Then the private user subjective ratings are still included in the mean.",
+        "Given a user profile is private, When the owner views their own profile, Then all their visits and ratings are visible."
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": [
+        "Рекомендовано додати тест-кейс для перевірки доступу до приватного профілю через прямий API запит без авторизації.",
+        "Рекомендовано додати тест-кейс для перевірки впливу приватного профілю на публічні списки лідерів або рейтинги користувачів."
+      ]
+    },
+    "real_conflicts": 0,
+    "stop_reason": "approved",
+    "report": "#### FR-PRIV-900 — Приватність профілю\n\nThe system MUST allow users to make their profile private so that other users cannot see their visits and ratings.\n\n- Пріоритет: Should; реліз: R2\n- Пов'язані правила: BR-009, BR-013\n- Обґрунтування: To ensure user privacy and control over personal travel data and ratings visibility.\n\n**Критерії приймання**\n- Given a user is on their profile settings page, When they toggle the private profile option on, Then their profile status becomes private.\n- Given a user profile is private, When another user tries to view their visits, Then the visits are not displayed.\n- Given a user profile is private, When another user tries to view their ratings, Then the ratings are not displayed.\n- Given a user profile is private, When community ratings are calculated, Then the private user subjective ratings are still included in the mean.\n- Given a user profile is private, When the owner views their own profile, Then all their visits and ratings are visible.\n\n**Припущення**\n- Community ratings calculation includes private profiles according to BR-009.\n\n**Узгодженість з бізнес-правилами: 5/5**\n\n**Тестування (тестованість 4/5)**\n- Given a user is on their profile settings page, When they toggle the private profile option on, Then their profile status becomes private.\n- Given a user profile is private, When another user tries to view their visits, Then the visits are not displayed.\n- Given a user profile is private, When another user tries to view their ratings, Then the ratings are not displayed.\n- Given a user profile is private, When community ratings are calculated, Then the private user subjective ratings are still included in the mean.\n- Given a user profile is private, When the owner views their own profile, Then all their visits and ratings are visible.\n\n**Рішення**\nAPPROVE після 1 чернеток (причина зупинки: approved).\n\nПодальші випадки для беклогу:\n- Рекомендовано додати тест-кейс для перевірки доступу до приватного профілю через прямий API запит без авторизації.\n- Рекомендовано додати тест-кейс для перевірки впливу приватного профілю на публічні списки лідерів або рейтинги користувачів."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "req_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 13.71,
+      "author": "requirements_analyst",
+      "node": "requirements_analyst@1",
+      "route": null,
+      "text": "{\n  \"id\": \"FR-PRIV-900\",\n  \"title\": \"Приватність профілю\",\n  \"statement\": \"The system MUST allow users to make their profile private so that other users cannot see their visits and ratings.\",\n  \"priority\": \"Should\",\n  \"release\": \"R2\",\n  \"rationale\": \"To ensure user privacy and control over personal "
+    },
+    {
+      "t": 13.71,
+      "author": "req_team",
+      "node": "format_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 16.0,
+      "author": "consistency_checker",
+      "node": "consistency_checker@1",
+      "route": null,
+      "text": "{\n  \"consistency\": 5,\n  \"conflicts\": []\n}"
+    },
+    {
+      "t": 16.01,
+      "author": "test_designer",
+      "node": "test_designer@1",
+      "route": null,
+      "text": "{\"testability\": 4, \"missing_cases\": [\"Перевірка поведінки системи при введенні порожніх або невалідних даних на сторінці налаштувань\", \"Перевірка доступу до приватного профілю через прямий API запит без авторизації\", \"Перевірка впливу приватного профілю на публічні списки лідерів або рейтинги корист"
+    },
+    {
+      "t": 16.01,
+      "author": "req_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 24.5,
+      "author": "requirements_lead",
+      "node": "requirements_lead@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"comments\": [\n    \"Рекомендовано додати тест-кейс для перевірки доступу до приватного профілю через прямий API запит без авторизації.\",\n    \"Рекомендовано додати тест-кейс для перевірки впливу приватного профілю на публічні списки лідерів або рейтинги користувачів.\"\n  ]\n"
+    },
+    {
+      "t": 24.5,
+      "author": "req_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 24.5,
+      "author": "req_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "#### FR-PRIV-900 — Приватність профілю\n\nThe system MUST allow users to make their profile private so that other users cannot see their visits and ratings.\n\n- Пріоритет: Should; реліз: R2\n- Пов'язані правила: BR-009, BR-013\n- Обґрунтування: To ensure user privacy and control over personal travel data"
+    }
+  ],
+  "llm_calls": {
+    "requirements_analyst": 1,
+    "consistency_checker": 1,
+    "test_designer": 1,
+    "requirements_lead": 1
+  },
+  "tokens": {
+    "requirements_analyst": 1053,
+    "consistency_checker": 833,
+    "test_designer": 574,
+    "requirements_lead": 997
+  },
+  "seconds": 24.5
+}
