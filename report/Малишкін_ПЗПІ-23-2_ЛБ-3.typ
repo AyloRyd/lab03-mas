@@ -107,6 +107,10 @@ ScriptedLlm (tests/scripted.py) успадковує BaseLlm і відповід
 #shot("img/lint.png", [Результат agents-cli lint і тестів req-team])
 
 == Справжні запуски і трасування
+#shot("img/playground.png", [ADK Playground: граф системи і подія format_check з маршрутом fix])
+
+У Playground (рис. 2.3) ліворуч видно граф, зібраний ADK з edges, з маршрутами ok, reject, fix, revise і publish. У цьому запуску аналітик спершу написав вимогу англійською, і детермінована перевірка мови повернула чернетку (подія \#4: State: drafts, feedback; route: fix).
+
 #shot("img/run1.png", [Запуск з термінала: запис SRS, сформований командою])
 
 #shot("img/trace_run1.png", [Трасування запуску 1])
