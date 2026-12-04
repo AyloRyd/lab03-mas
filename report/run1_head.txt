@@ -1,0 +1,30 @@
+$ uv run python run_cli.py "Користувач може позначити місто як заплановане прямо з картки міста на карті одним натисканням."
+#### FR-MAP-900 — Додавання міста до запланованих з картки на мапі
+
+The system MUST allow the user to mark a city as planned directly from the city card on the map with a single click.
+
+- Пріоритет: Should; реліз: R2
+- Пов'язані правила: BR-004, BR-015
+- Обґрунтування: To provide a seamless user experience when planning future travels directly from the geographical interface.
+
+**Критерії приймання**
+- Given the user is viewing the map, When the user clicks the city card of an unvisited city, Then a button to mark the city as planned SHOULD be displayed.
+- Given the city card is open on the map, When the user clicks the mark as planned button, Then the city MUST be added to the user's Planned list.
+- Given the city is already in the Planned list, When the user views its city card on the map, Then the button MUST indicate that the city is already planned.
+- Given the city is already marked as visited, When the user views its city card on the map, Then the mark as planned option MUST NOT be available.
+
+**Припущення**
+- The city card on the map contains a toggle or button for quick list management.
+
+**Узгодженість з бізнес-правилами: 5/5**
+
+**Тестування (тестованість 4/5)**
+- Given the user is viewing the map, When the user clicks the city card of an unvisited city, Then a button to mark the city as planned SHOULD be displayed.
+- Given the city card is open on the map, When the user clicks the mark as planned button, Then the city MUST be added to the user's Planned list.
+- Given the city is already in the Planned list, When the user views its city card on the map, Then the button MUST indicate that the city is already planned.
+- Given the city is already marked as visited, When the user views its city card on the map, Then the mark as planned option MUST NOT be available.
+
+**Рішення**
+APPROVE після 1 чернеток (причина зупинки: approved).
+
+[team] LLM calls: {'requirements_analyst': 1, 'test_designer': 1, 'consistency_checker': 1, 'requirements_lead': 1}, tokens: 3567, time: 6.86 s

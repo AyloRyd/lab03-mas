@@ -1,0 +1,133 @@
+{
+  "state": {
+    "drafts": 1,
+    "feedback": "",
+    "format_issues": [],
+    "request": "Користувач бачить на сторінці міста середню оцінку спільноти і кількість оцінок.",
+    "requirement": {
+      "id": "FR-CITY-900",
+      "title": "Відображення середньої оцінки спільноти та кількості оцінок на сторінці міста",
+      "statement": "The system MUST display the community average rating and the total number of ratings on the city page.",
+      "priority": "Must",
+      "release": "MVP",
+      "rationale": "Користувачам необхідно бачити агреговану оцінку спільноти та популярність міста серед інших мандрівників для прийняття рішень про поїздки.",
+      "acceptance_criteria": [
+        "Given a city has user ratings, When the user opens the city page, Then the system displays the community average rating with two decimals and the total number of ratings.",
+        "Given a city has no user ratings, When the user opens the city page, Then the system displays a placeholder indicating no ratings yet and zero total ratings.",
+        "Given a user adds a new rating to a city, When the user views the city page, Then the community average rating and the number of ratings are updated immediately."
+      ],
+      "related_rules": [
+        "BR-009"
+      ],
+      "assumptions": [
+        "Формат відображення середньої оцінки з двома знаками після коми відповідає бізнес-правилу BR-009."
+      ]
+    },
+    "consistency_review": {
+      "consistency": 5,
+      "conflicts": []
+    },
+    "test_review": {
+      "testability": 5,
+      "missing_cases": [
+        "Перевірка граничних значень для мінімальної (1.00) та максимальної (5.00) оцінки",
+        "Перевірка поведінки системи при помилці завантаження даних з бази даних (Error handling)",
+        "Перевірка відображення для неавторизованого користувача"
+      ],
+      "test_cases": [
+        "Given a city has user ratings, When the user opens the city page, Then the system displays the community average rating with two decimals and the total number of ratings.",
+        "Given a city has no user ratings, When the user opens the city page, Then the system displays a placeholder indicating no ratings yet and zero total ratings.",
+        "Given a user adds a new rating to a city, When the user views the city page, Then the community average rating and the number of ratings are updated immediately."
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": [
+        "Рекомендується додати критерії приймання для перевірки граничних значень оцінок (1.00 та 5.00).",
+        "Рекомендується додати критерії приймання для обробки помилок завантаження даних.",
+        "Рекомендується перевірити доступність відображення для неавторизованих користувачів."
+      ]
+    },
+    "real_conflicts": 0,
+    "stop_reason": "approved",
+    "report": "#### FR-CITY-900 — Відображення середньої оцінки спільноти та кількості оцінок на сторінці міста\n\nThe system MUST display the community average rating and the total number of ratings on the city page.\n\n- Пріоритет: Must; реліз: MVP\n- Пов'язані правила: BR-009\n- Обґрунтування: Користувачам необхідно бачити агреговану оцінку спільноти та популярність міста серед інших мандрівників для прийняття рішень про поїздки.\n\n**Критерії приймання**\n- Given a city has user ratings, When the user opens the city page, Then the system displays the community average rating with two decimals and the total number of ratings.\n- Given a city has no user ratings, When the user opens the city page, Then the system displays a placeholder indicating no ratings yet and zero total ratings.\n- Given a user adds a new rating to a city, When the user views the city page, Then the community average rating and the number of ratings are updated immediately.\n\n**Припущення**\n- Формат відображення середньої оцінки з двома знаками після коми відповідає бізнес-правилу BR-009.\n\n**Узгодженість з бізнес-правилами: 5/5**\n\n**Тестування (тестованість 5/5)**\n- Given a city has user ratings, When the user opens the city page, Then the system displays the community average rating with two decimals and the total number of ratings.\n- Given a city has no user ratings, When the user opens the city page, Then the system displays a placeholder indicating no ratings yet and zero total ratings.\n- Given a user adds a new rating to a city, When the user views the city page, Then the community average rating and the number of ratings are updated immediately.\n\n**Рішення**\nAPPROVE після 1 чернеток (причина зупинки: approved).\n\nПодальші випадки для беклогу:\n- Рекомендується додати критерії приймання для перевірки граничних значень оцінок (1.00 та 5.00).\n- Рекомендується додати критерії приймання для обробки помилок завантаження даних.\n- Рекомендується перевірити доступність відображення для неавторизованих користувачів."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "req_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 53.7,
+      "author": "requirements_analyst",
+      "node": "requirements_analyst@1",
+      "route": null,
+      "text": "{\n  \"id\": \"FR-CITY-900\",\n  \"title\": \"Відображення середньої оцінки спільноти та кількості оцінок на сторінці міста\",\n  \"statement\": \"The system MUST display the community average rating and the total number of ratings on the city page.\",\n  \"priority\": \"Must\",\n  \"release\": \"MVP\",\n  \"rationale\": \"Кори"
+    },
+    {
+      "t": 53.7,
+      "author": "req_team",
+      "node": "format_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 59.61,
+      "author": "consistency_checker",
+      "node": "consistency_checker@1",
+      "route": null,
+      "text": "{\"consistency\": 5, \"conflicts\": []}"
+    },
+    {
+      "t": 112.39,
+      "author": "test_designer",
+      "node": "test_designer@1",
+      "route": null,
+      "text": "{\"testability\": 5, \"missing_cases\": [\"Перевірка граничних значень для мінімальної (1.00) та максимальної (5.00) оцінки\", \"Перевірка поведінки системи при помилці завантаження даних з бази даних (Error handling)\", \"Перевірка відображення для неавторизованого користувача\"], \"test_cases\": [\"Given a cit"
+    },
+    {
+      "t": 112.4,
+      "author": "req_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 113.48,
+      "author": "requirements_lead",
+      "node": "requirements_lead@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"comments\": [\n    \"Рекомендується додати критерії приймання для перевірки граничних значень оцінок (1.00 та 5.00).\",\n    \"Рекомендується додати критерії приймання для обробки помилок завантаження даних.\",\n    \"Рекомендується перевірити доступність відображення для неавто"
+    },
+    {
+      "t": 113.48,
+      "author": "req_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 113.48,
+      "author": "req_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "#### FR-CITY-900 — Відображення середньої оцінки спільноти та кількості оцінок на сторінці міста\n\nThe system MUST display the community average rating and the total number of ratings on the city page.\n\n- Пріоритет: Must; реліз: MVP\n- Пов'язані правила: BR-009\n- Обґрунтування: Користувачам необхідно "
+    }
+  ],
+  "llm_calls": {
+    "requirements_analyst": 1,
+    "consistency_checker": 1,
+    "test_designer": 1,
+    "requirements_lead": 1
+  },
+  "tokens": {
+    "requirements_analyst": 1058,
+    "consistency_checker": 844,
+    "test_designer": 554,
+    "requirements_lead": 949
+  },
+  "seconds": 113.48
+}

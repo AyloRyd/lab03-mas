@@ -1,0 +1,13 @@
+# Запуск 1: «позначити місто як заплановане з картки на карті»
+   t, с  author                 node                       route
+    0.0  req_team               intake@1                   ok
+   2.15  requirements_analyst   requirements_analyst@1     -
+   2.15  req_team               format_check@1             ok
+    4.8  test_designer          test_designer@1            -
+   5.49  consistency_checker    consistency_checker@1      -
+   5.49  req_team               reviews@1                  -
+   6.85  requirements_lead      requirements_lead@1        -
+   6.86  req_team               gate@1                     publish
+   6.86  req_team               publish@1                  -
+llm_calls: {'requirements_analyst': 1, 'test_designer': 1, 'consistency_checker': 1, 'requirements_lead': 1}
+tokens: 3567, seconds: 6.86, stop_reason: approved, drafts: 1

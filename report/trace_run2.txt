@@ -1,0 +1,13 @@
+# Запуск 2: «імпорт історії з Google Maps Timeline»
+   t, с  author                 node                       route
+   0.01  req_team               intake@1                   ok
+  145.9  requirements_analyst   requirements_analyst@1     -
+  145.9  req_team               format_check@1             ok
+ 147.51  test_designer          test_designer@1            -
+ 150.98  consistency_checker    consistency_checker@1      -
+ 150.98  req_team               reviews@1                  -
+ 174.25  requirements_lead      requirements_lead@1        -
+ 174.25  req_team               gate@1                     publish
+ 174.25  req_team               publish@1                  -
+llm_calls: {'requirements_analyst': 1, 'test_designer': 1, 'consistency_checker': 1, 'requirements_lead': 1}
+tokens: 3985, seconds: 174.26, stop_reason: approved, drafts: 1
